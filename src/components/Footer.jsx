@@ -128,6 +128,11 @@ export default function Footer() {
                 Terms &amp; Conditions
               </button>
             </li>
+            <li>
+              <button type="button" onClick={() => navigateTo('admin')}>
+                Admin Portal
+              </button>
+            </li>
           </ul>
         </div>
 

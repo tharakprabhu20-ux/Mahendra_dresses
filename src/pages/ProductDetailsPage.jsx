@@ -10,7 +10,6 @@ import {
   Minus,
   Plus,
 } from 'lucide-react';
-import { PRODUCTS } from '../data/catalog';
 import { useStore } from '../context/StoreContext';
 import {
   BUSINESS_INFO,
@@ -23,6 +22,7 @@ import './ProductDetailsPage.css';
 
 export default function ProductDetailsPage() {
   const {
+    products,
     selectedProductId,
     addToCart,
     wishlist,
@@ -30,7 +30,7 @@ export default function ProductDetailsPage() {
     navigateTo,
   } = useStore();
 
-  const product = PRODUCTS.find((p) => p.id === selectedProductId) || PRODUCTS[0];
+  const product = products.find((p) => p.id === selectedProductId) || products[0];
 
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [selectedSize, setSelectedSize] = useState(product.sizes[0]);
@@ -46,7 +46,7 @@ export default function ProductDetailsPage() {
 
   const isWishlisted = wishlist.includes(product.id);
 
-  const relatedProducts = PRODUCTS.filter(
+  const relatedProducts = products.filter(
     (p) =>
       p.id !== product.id &&
       (p.category === product.category || p.parentCategory === product.parentCategory)

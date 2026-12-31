@@ -1,10 +1,13 @@
 import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
-import { DELIVERY_CONFIG } from '../config/business';
+import { DELIVERY_CONFIG, ADMIN_CREDENTIALS } from '../config/business';
+import { PRODUCTS as DEFAULT_PRODUCTS } from '../data/catalog';
 
 const StoreContext = createContext(null);
 
 const CART_STORAGE_KEY = 'mahendra_dresses_cart_v1';
 const WISHLIST_STORAGE_KEY = 'mahendra_dresses_wishlist_v1';
+const CATALOG_STORAGE_KEY = 'mahendra_dresses_catalog_v1';
+const ADMIN_SESSION_KEY = 'mahendra_dresses_admin_auth_v1';
 
 function readStorage(key, fallback) {
   try {
@@ -16,6 +19,12 @@ function readStorage(key, fallback) {
 }
 
 export function StoreProvider({ children }) {
+  const [products, setProducts] = useState(() =>
+    readStorage(CATALOG_STORAGE_KEY, DEFAULT_PRODUCTS)
+  );
+  const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(() =>
+    readStorage(ADMIN_SESSION_KEY, false)
+  );
   const [cart, setCart] = useState(() => readStorage(CART_STORAGE_KEY, []));
   const [wishlist, setWishlist] = useState(() => readStorage(WISHLIST_STORAGE_KEY, []));
   const [activePage, setActivePage] = useState('home');
@@ -24,6 +33,22 @@ export function StoreProvider({ children }) {
   const [selectedProductId, setSelectedProductId] = useState(null);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [toast, setToast] = useState(null);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(CATALOG_STORAGE_KEY, JSON.stringify(products));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [products]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(isAdminLoggedIn));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [isAdminLoggedIn]);
 
   useEffect(() => {
     try {
@@ -41,7 +66,6 @@ export function StoreProvider({ children }) {
     }
   }, [wishlist]);
 
-  // Sync with browser hash for back/forward navigation
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '');
@@ -54,6 +78,7 @@ export function StoreProvider({ children }) {
         setActivePage(hash);
       }
     };
+    handleHashChange();
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
@@ -79,7 +104,67 @@ export function StoreProvider({ children }) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  // Admin Actions
+  const loginAdmin = (username, password) => {
+    if (
+      username.trim() === ADMIN_CREDENTIALS.username &&
+      password === ADMIN_CREDENTIALS.password
+    ) {
+      setIsAdminLoggedIn(true);
+      showToast('Logged in to Mahendra Dresses Admin Portal');
+      return true;
+    }
+    return false;
+  };
+
+  const logoutAdmin = () => {
+    setIsAdminLoggedIn(false);
+    showToast('Logged out of Admin Portal');
+  };
+
+  const addProduct = (newProduct) => {
+    setProducts((prev) => [newProduct, ...prev]);
+    showToast(`Uploaded "${newProduct.name}" to store catalog`);
+  };
+
+  const updateProduct = (productId, updates) => {
+    setProducts((prev) =>
+      prev.map((p) => (p.id === productId ? { ...p, ...updates } : p))
+    );
+    showToast('Product updated');
+  };
+
+  const toggleProductStock = (productId) => {
+    setProducts((prev) =>
+      prev.map((p) => {
+        if (p.id !== productId) return p;
+        const nextStock = !p.inStock;
+        return {
+          ...p,
+          inStock: nextStock,
+          stockLabel: nextStock ? 'In Stock (Retail & Wholesale)' : 'No Stock (Out of Stock)',
+        };
+      })
+    );
+    showToast('Stock status updated');
+  };
+
+  const deleteProduct = (productId) => {
+    setProducts((prev) => prev.filter((p) => p.id !== productId));
+    showToast('Product removed from catalog');
+  };
+
+  const resetCatalog = () => {
+    setProducts(DEFAULT_PRODUCTS);
+    showToast('Catalog reset to default items');
+  };
+
+  // Cart Actions
   const addToCart = (product, size, color, quantity = 1) => {
+    if (!product.inStock) {
+      showToast('This item is currently out of stock');
+      return;
+    }
     const chosenSize = size || product.sizes[0];
     const chosenColor = color || product.colors[0]?.name || 'Standard';
     const itemKey = `${product.id}__${chosenSize}__${chosenColor}`;
@@ -148,6 +233,15 @@ export function StoreProvider({ children }) {
   }, [cart]);
 
   const value = {
+    products,
+    isAdminLoggedIn,
+    loginAdmin,
+    logoutAdmin,
+    addProduct,
+    updateProduct,
+    toggleProductStock,
+    deleteProduct,
+    resetCatalog,
     cart,
     wishlist,
     activePage,

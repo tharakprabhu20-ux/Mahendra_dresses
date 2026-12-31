@@ -7,6 +7,11 @@ export const SHOP_WHATSAPP_NUMBER = '919959538992';
 export const BUSINESS_CONTACT = '9959538992';
 export const OFFICIAL_BUSINESS_EMAIL = 'madhukishorereddy8992@gmail.com';
 
+export const ADMIN_CREDENTIALS = {
+  username: 'mahendra_admin',
+  password: 'MD@9959538992',
+};
+
 export const BUSINESS_INFO = {
   name: 'Mahendra Dresses',
   tagline: 'Vintage Village Elegance Meets Modern Fashion',

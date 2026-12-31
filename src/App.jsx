@@ -12,6 +12,7 @@ import WholesalePage from './pages/WholesalePage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import PolicyPage from './pages/PolicyPage';
+import AdminPage from './pages/AdminPage';
 
 function AppShell() {
   const { activePage, toast } = useStore();
@@ -30,6 +31,8 @@ function AppShell() {
         return <AboutPage />;
       case 'contact':
         return <ContactPage />;
+      case 'admin':
+        return <AdminPage />;
       case 'privacy':
       case 'shipping':
       case 'returns':

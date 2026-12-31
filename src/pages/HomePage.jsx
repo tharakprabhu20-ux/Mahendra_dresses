@@ -11,14 +11,13 @@ import {
 import Hero from '../components/Hero';
 import CategoriesSection from '../components/CategoriesSection';
 import ProductCard from '../components/ProductCard';
-import { PRODUCTS } from '../data/catalog';
 import { useStore } from '../context/StoreContext';
 import { BUSINESS_INFO, buildWhatsAppUrl } from '../config/business';
 import './HomePage.css';
 
 export default function HomePage() {
-  const { navigateTo } = useStore();
-  const featuredProducts = PRODUCTS.filter((p) => p.isNewArrival).slice(0, 8);
+  const { products, navigateTo } = useStore();
+  const featuredProducts = products.filter((p) => p.isNewArrival).slice(0, 8);
 
   const whatsappUrl = buildWhatsAppUrl(
     `Hello ${BUSINESS_INFO.name}, I would like to enquire about your clothing collections.`

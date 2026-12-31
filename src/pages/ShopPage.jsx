@@ -1,6 +1,6 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import { Search, SlidersHorizontal, RotateCcw } from 'lucide-react';
-import { CATEGORIES, PRODUCTS } from '../data/catalog';
+import { CATEGORIES } from '../data/catalog';
 import { useStore } from '../context/StoreContext';
 import ProductCard from '../components/ProductCard';
 import './ShopPage.css';
@@ -8,7 +8,7 @@ import './ShopPage.css';
 const PAGE_SIZE = 8;
 
 export default function ShopPage() {
-  const { selectedCategory, setSelectedCategory, searchQuery, setSearchQuery } = useStore();
+  const { products, selectedCategory, setSelectedCategory, searchQuery, setSearchQuery } = useStore();
   const [priceRange, setPriceRange] = useState('all');
   const [sortBy, setSortBy] = useState('newest');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -22,7 +22,7 @@ export default function ShopPage() {
   const filteredProducts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
 
-    let list = PRODUCTS.filter((product) => {
+    let list = products.filter((product) => {
       // Category matching
       if (selectedCategory && selectedCategory !== 'All') {
         if (selectedCategory === 'New Arrivals') {
@@ -58,7 +58,7 @@ export default function ShopPage() {
     }
 
     return list;
-  }, [selectedCategory, searchQuery, priceRange, sortBy]);
+  }, [products, selectedCategory, searchQuery, priceRange, sortBy]);
 
   const visibleProducts = filteredProducts.slice(0, visibleCount);
 
