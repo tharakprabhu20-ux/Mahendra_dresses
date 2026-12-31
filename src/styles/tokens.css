@@ -1,0 +1,38 @@
+/* Design Tokens — Mahendra Dresses: "Vintage Village Elegance Meets Modern Fashion" */
+:root {
+  /* Core Brand Palette */
+  --cream: #F5EBDD;
+  --olive: #737B53;
+  --forest: #283C30;
+  --terracotta: #A45E43;
+  --warm-brown: #806044;
+  --beige: #E8D9C5;
+
+  /* Derived Surface & Ink Tokens */
+  --cream-light: #FAF4EB;
+  --forest-dark: #1B2921;
+  --terracotta-dark: #884A32;
+  --ink-primary: #222B24;
+  --ink-secondary: #534A41;
+  --ink-muted: #7B7065;
+  --border-subtle: rgba(128, 96, 68, 0.22);
+  --border-strong: rgba(40, 60, 48, 0.35);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Radii & Shadows */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 10px 30px rgba(40, 60, 48, 0.08);
+  --shadow-card: 0 6px 20px rgba(128, 96, 68, 0.1);
+  --shadow-elevated: 0 20px 45px rgba(27, 41, 33, 0.16);
+
+  /* Spacing & Layout */
+  --container-max: 1280px;
+  --header-height: 76px;
+  --transition-smooth: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
