@@ -36,6 +36,20 @@ export default function Navbar() {
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [logoTapCount, setLogoTapCount] = useState(0);
+
+  const handleLogoClick = () => {
+    const next = logoTapCount + 1;
+    if (next >= 5) {
+      setLogoTapCount(0);
+      navigateTo('admin');
+      return;
+    }
+    setLogoTapCount(next);
+    window.clearTimeout(window.__mdLogoTapTimer);
+    window.__mdLogoTapTimer = window.setTimeout(() => setLogoTapCount(0), 2000);
+    navigateTo('home', { category: 'All' });
+  };
 
   const handleNavClick = (item) => {
     setMobileOpen(false);
@@ -95,7 +109,7 @@ export default function Navbar() {
           <button
             type="button"
             className="brand-logo"
-            onClick={() => navigateTo('home', { category: 'All' })}
+            onClick={handleLogoClick}
           >
             <span className="brand-monogram" aria-hidden="true">MD</span>
             <span className="brand-text">

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { StoreProvider, useStore } from './context/StoreContext';
 import Navbar from './components/Navbar';
@@ -15,7 +15,18 @@ import PolicyPage from './pages/PolicyPage';
 import AdminPage from './pages/AdminPage';
 
 function AppShell() {
-  const { activePage, toast } = useStore();
+  const { activePage, toast, navigateTo } = useStore();
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+        e.preventDefault();
+        navigateTo('admin');
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [navigateTo]);
 
   const renderPage = () => {
     switch (activePage) {
